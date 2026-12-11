@@ -1,0 +1,16 @@
+# Ambiente
+.venv/
+__pycache__/
+*.pyc
+
+# Build / empacotamento
+build/
+dist/
+installer/
+
+# Dados locais (banco, downloads, logs)
+data/
+downloads/
+logs/
+*.db
+*.db-journal
