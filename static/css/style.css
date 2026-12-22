@@ -316,8 +316,21 @@ main { padding-top: 62px; min-height: calc(100vh - 62px); }
 .torrent-row .btn { flex: none; }
 
 /* ---------------- player ---------------- */
-.player { position: fixed; inset: 0; z-index: 100; background: #000; display: flex; flex-direction: column; }
-.player video { flex: 1; width: 100%; min-height: 0; background: #000; outline: none; }
+.player {
+  position: fixed; inset: 0; z-index: 100; background: #000;
+  display: flex; flex-direction: column;
+  --media-accent-color: var(--red);
+}
+.player-stage { position: relative; flex: 1; min-height: 0; background: #000; }
+.player video-skin {
+  display: block !important;
+  position: absolute; inset: 0;
+  background: #000;
+}
+.player-stage video {
+  width: 100%; height: 100%; object-fit: contain;
+  background: #000; outline: none;
+}
 .player-loading {
   position: absolute; inset: 0; z-index: 5;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
@@ -330,6 +343,8 @@ main { padding-top: 62px; min-height: calc(100vh - 62px); }
   flex: none; display: flex; align-items: center; gap: 16px;
   padding: 10px 18px; background: var(--bg2); border-top: 1px solid var(--line);
 }
+/* em fullscreen da janela a barrinha some e o video preenche tudo */
+.player.fs-on .player-bar { display: none; }
 .player-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 .player-info span:first-child {
   font-size: 14px; font-weight: 600; white-space: nowrap;
@@ -337,6 +352,19 @@ main { padding-top: 62px; min-height: calc(100vh - 62px); }
 }
 .player-status { font-size: 12px; color: var(--dim); }
 .player-actions { display: flex; gap: 8px; }
+.player-menu-wrap { position: relative; }
+.player-menu {
+  position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 120;
+  display: flex; flex-direction: column; gap: 2px; min-width: 230px;
+  background: var(--bg3); border: 1px solid var(--line); border-radius: 10px; padding: 6px;
+}
+.player-menu.hidden { display: none; }
+.player-menu button {
+  text-align: left; background: none; border: none; color: var(--text);
+  font: inherit; font-size: 13px; padding: 7px 10px; border-radius: 7px; cursor: pointer;
+}
+.player-menu button:hover { background: rgba(255,255,255,.08); }
+.player-menu button.active { color: var(--red); font-weight: 600; }
 
 /* ---------------- toast ---------------- */
 .toast {
@@ -357,6 +385,15 @@ main { padding-top: 62px; min-height: calc(100vh - 62px); }
 }
 .footer-dim { opacity: .7; }
 
+/* ---------------- pirate provider ---------------- */
+.row-head .row-more { margin-left: auto; }
+.card-meta .prov-tag {
+  color: var(--red); border: 1px solid rgba(229, 9, 20, .55);
+  padding: 0 5px; border-radius: 4px; font-size: 10px; font-weight: 700;
+  letter-spacing: .5px;
+}
+.hero-meta .tag.pirate { color: var(--red); border-color: rgba(229, 9, 20, .55); }
+
 /* ---------------- responsivo ---------------- */
 @media (max-width: 760px) {
   #topbar { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
@@ -366,4 +403,145 @@ main { padding-top: 62px; min-height: calc(100vh - 62px); }
   .card { width: 132px; }
   .modal-hero-info { left: 26px; bottom: 8px; }
   .modal-poster { display: none; }
+}
+
+/* ================= upgrades: animações / som / favoritos / categorias ================= */
+
+/* trocas de view com fade + slide */
+.view:not(.hidden) { animation: viewIn .28s ease both; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* modal: abre com fade/slide, fecha com fade (classe .closing via JS) */
+.modal:not(.hidden) { animation: fadeIn .18s ease both; }
+.modal:not(.hidden) .modal-card { animation: modalIn .26s cubic-bezier(.2, .9, .3, 1.15) both; }
+.modal.closing { animation: fadeOut .19s ease both; }
+.modal.closing .modal-card { animation: modalOut .19s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(28px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes modalOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translateY(16px) scale(.97); }
+}
+
+/* toast desliza de baixo */
+.toast:not(.hidden) { animation: toastIn .25s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes toastIn {
+  from { opacity: 0; transform: translate(-50%, 18px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* entrada escalonada dos cards (delay via JS) */
+.card { animation: cardIn .38s ease both; }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* skeleton shimmer enquanto carrega */
+.skel-card {
+  width: 168px; aspect-ratio: 2/3.4; border-radius: var(--radius);
+  background: linear-gradient(100deg, var(--bg2) 40%, var(--bg3) 50%, var(--bg2) 60%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+  border: 1px solid var(--line);
+}
+.skel-row { display: flex; gap: 10px; padding: 6px 28px 14px; overflow: hidden; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* banner de refresh do catálogo */
+.refresh-banner {
+  display: flex; align-items: center; gap: 10px;
+  margin: 4px 28px 14px; padding: 10px 14px;
+  background: rgba(229, 9, 20, .1); border: 1px solid rgba(229, 9, 20, .4);
+  border-radius: 8px; font-size: 13px; color: var(--dim);
+  animation: fadeIn .3s ease both;
+}
+.refresh-banner svg { width: 15px; height: 15px; color: var(--red); flex: none; }
+
+/* banner de nova versão do app (GitHub Releases) */
+.update-banner {
+  position: fixed; top: 74px; right: 16px; z-index: 300;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  max-width: min(92vw, 560px); padding: 10px 14px;
+  background: var(--bg3); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.5); font-size: 13px; color: var(--text);
+  animation: fadeIn .3s ease both;
+}
+.update-banner.hidden { display: none; }
+.update-banner svg { width: 16px; height: 16px; color: var(--red); flex: none; }
+
+/* botão de som */
+.icon-btn {
+  background: none; border: 1px solid var(--line); color: var(--dim);
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  transition: color .15s, border-color .15s;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--dim); }
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn.off { color: #55555f; }
+
+/* chips de categoria */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 28px 16px; }
+.chip {
+  background: var(--bg2); border: 1px solid var(--line); color: var(--dim);
+  padding: 7px 14px; border-radius: 999px; font-size: 13px;
+  transition: color .15s, background .15s, border-color .15s;
+}
+.chip:hover { color: var(--text); border-color: var(--dim); }
+.chip.active {
+  background: var(--red); border-color: var(--red);
+  color: #fff; font-weight: 700;
+}
+
+/* coração de favorito nos cards */
+.card-fav {
+  position: absolute; top: 8px; right: 48px; z-index: 6;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0, 0, 0, .65); border: 1px solid rgba(255, 255, 255, .25);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .15s, transform .12s;
+}
+.card:hover .card-fav, .card-fav.on { opacity: 1; }
+.card-fav svg { width: 16px; height: 16px; }
+.card-fav.on { color: var(--red); border-color: rgba(229, 9, 20, .55); }
+.card-fav.on svg { fill: var(--red); }
+.card-fav:active { transform: scale(.82); }
+
+/* botão favoritar no modal */
+.mv-fav { margin-top: 10px; }
+.mv-fav.on { color: var(--red); border-color: rgba(229, 9, 20, .55); }
+.mv-fav.on svg { fill: var(--red); }
+
+/* sinopse + trailer no modal */
+.mv-synopsis { margin-bottom: 22px; }
+.mv-synopsis p {
+  color: var(--dim); font-size: 14.5px; line-height: 1.65;
+  max-width: 760px; margin-top: 8px;
+}
+.mv-trailer { margin-bottom: 22px; }
+.mv-trailer .trailer-frame {
+  position: relative; width: 100%; max-width: 760px; aspect-ratio: 16 / 9;
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--line);
+  background: #000; animation: fadeIn .3s ease both;
+}
+.mv-trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#mv-trailer-slot { margin-bottom: 20px; }
+#mv-trailer-slot:empty { display: none; }
+
+/* respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

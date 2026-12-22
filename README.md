@@ -4,26 +4,37 @@ App desktop Windows no estilo Netflix para descobrir filmes (catálogo YTS) e
 assistir via torrents — download gerenciado por libtorrent, player interno
 (HTML5 com range requests) ou VLC externo.
 
-**Produtor:** zNoXz Productions · **Versão:** 1.0.0
+**Produtor:** zNoXz Productions · **Versão:** 1.1.0
 
 ## Recursos
 
-- **Home** — Em alta / Lançamentos / Top (YTS), pôsteres, nota e ano
-- **Busca** — por título, gênero, nota mínima e ordenação
-- **Detalhes** — pôster, sinopse (quando disponível), torrents com qualidade,
-  tamanho e nº de seeds
+- **Home** — Em alta / Lançamentos / Top (YTS) + linha Pirate Filmes, pôsteres, nota e ano
+- **Busca** — por título, gênero, nota mínima e ordenação (YTS + Pirate com paginação)
+- **Detalhes** — pôster, sinopse, trailer sob demanda, torrents com qualidade,
+  tamanho e nº de seeds (magnets v1/v2/híbridos)
 - **Streaming** — selecione o torrent → libtorrent baixa → player interno em
   range streaming (sem esperar o download terminar) ou "Play no VLC"
+- **Player** — Video.js 10 (PT-BR): retomada automática, velocidade, PiP, tela
+  cheia de janela sem a barra de status, hotkeys; **seleção de áudio dual**
+  (remux ffmpeg com a trilha escolhida, posição preservada) e **legendas**
+  externas do torrent ou embutidas extraídas (menu da skin)
+- **Favoritos** persistentes + tela Favoritos; **Categorias** do Pirate Filmes
+- **Refresh automático** do catálogo ao abrir (banner + toast)
 - **Minha Lista** — upload de arquivo `.torrent`, adicionar magnet, pausar /
   retomar / remover, progresso e semeadura contínua após concluir
+- **Atualizações** — verificação de nova versão via GitHub Releases com banner
+  no app (download do instalador opcional, sem obrigatoriedade)
 - **Diagnósticos** — conectividade, catálogo e VLC em `/api/diagnostics`
 
 ## Requisitos
 
 - Windows 10/11 x64
-- **WebView2 Runtime** (pré-instalado no Windows 11 e na maioria dos Windows 10)
+- **WebView2 Runtime** (pré-instalado no Windows 11 e na maioria dos Windows 10;
+  o instalador instala a versão oficial Microsoft se estiver faltando)
+- **Microsoft Visual C++ Redistributable 2015–2022 x64** (o instalador instala se faltar)
+- **ffmpeg/ffprobe** — embutidos no instalador (`bin\`, build estático gyan.dev, GPLv3)
+- VLC (opcional, para reprodução externa — o instalador oferece baixar o oficial)
 - Python 3.12 (apenas para rodar do código-fonte; o instalador não precisa)
-- VLC (opcional, para reprodução externa)
 
 ## Instalação
 
@@ -87,10 +98,13 @@ Dados do usuário (banco, downloads, logs) ficam em
 
 ```bat
 .venv\Scripts\python.exe -m PyInstaller zNoXzStream.spec --noconfirm
+:: copiar ffmpeg/ffprobe estáticos para bin\ (ver DEPENDENCIAS.txt)
 & "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" installer.iss
 ```
 
-Saída: `dist\zNoXzStream\` (app) e `installer\zNoXzStream-Setup-1.0.0.exe`.
+Saída: `dist\zNoXzStream\` (app) e `installer\zNoXzStream-Setup-<versão>.exe`
+(assets da release no GitHub). A verificação de update no app compara
+`APP_VERSION` (em `updates.py`) com a tag `v<versão>` do release mais recente.
 
 ## Aviso legal
 

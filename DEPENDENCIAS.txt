@@ -1,0 +1,24 @@
+zNoXz Stream — o que é instalado no seu computador
+====================================================
+
+Componentes desta instalação:
+  • zNoXz Stream (este app) — em Program Files\zNoXz Stream
+  • ffmpeg + ffprobe (media tools) — em Program Files\zNoXz Stream\bin
+    Usados para troca de áudio (dual-audio) e extração de legendas.
+    Build estático gyan.dev (GPLv3) — licença completa em bin\LICENSE-FFmpeg.txt;
+    código-fonte: https://ffmpeg.org/download.html
+
+Pré-requisitos verificados automaticamente (instalados só se faltarem):
+  • Microsoft Edge WebView2 Runtime — janela do app (Windows 11 já traz;
+    se faltar, o instalador baixa e instala a versão oficial Microsoft)
+  • Microsoft Visual C++ Redistributable 2015–2022 x64 — bibliotecas do app
+    (se faltar, o instalador baixa e instala o pacote oficial Microsoft)
+
+Opcional (caixa marcada por padrão na tela de tarefas):
+  • VLC media player — player externo completo (todos os codecs, dual-audio
+    e legendas nativos). Se aceitar, o instalador baixa o instalador oficial
+    do VideoLAN e o instala em modo silencioso. Sem o VLC, o app funciona
+    normalmente pelo player interno (WebView2).
+
+Seus dados (favoritos, downloads, configurações) ficam em
+%APPDATA%\zNoXz Stream e NÃO são apagados ao atualizar ou desinstalar.
