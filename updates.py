@@ -20,7 +20,7 @@ import pirate
 
 CATS_TTL = 24 * 3600
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 UPDATE_REPO = "killerzinbr-ctrl/znoxz-stream"
 _APP_UPDATE = {"checked_at": 0, "latest": "", "url": "", "asset": ""}
 _APP_DOWNLOAD = {"state": "idle", "progress": 0, "path": "", "error": ""}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 - 2026-12-23
+
+### Corrigido
+- **Catálogo vazio / filmes sumindo (Capitão América e todo o provedor Pirate Filmes)**: o domínio piratefilmetorrent.com migrou para **	errafilmes.com** e o /wp-json antigo passou a devolver o HTML da home, quebrando a leitura JSON. O provider agora usa https://www.terrafilmes.com; home, busca, categorias, sinopse e magnets voltam a funcionar.
+
 ## 1.1.0 — 2026-12-21
 
 ### Adicionado

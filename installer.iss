@@ -4,7 +4,7 @@
 ; bin\ffprobe.exe (builds estaticos em https://www.gyan.dev/ffmpeg/builds/)
 
 #define MyAppName "zNoXz Stream"
-#define MyAppVersion "1.1.0"
+#define MyAppVersion "1.1.1"
 #define MyAppPublisher "zNoXz Productions"
 #define MyAppExeName "zNoXzStream.exe"
 

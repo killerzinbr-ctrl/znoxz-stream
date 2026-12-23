@@ -1,4 +1,4 @@
-"""pirate.py — provedor Pirate Filmes (piratefilmetorrent.com).
+"""pirate.py — provedor Pirate Filmes (terrafilmes.com, ex-piratefilmetorrent.com).
 
 Cobre o catálogo completo de filmes e séries do site via REST API pública
 do WordPress e extrai magnets sob demanda das páginas dos posts.
@@ -14,7 +14,7 @@ import requests
 import config
 from utils import log
 
-BASE = 'https://piratefilmetorrent.com'
+BASE = 'https://www.terrafilmes.com'
 REST = BASE + '/wp-json/wp/v2'
 HEADERS = {
     'User-Agent': ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
